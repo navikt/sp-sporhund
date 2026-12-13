@@ -1,12 +1,9 @@
-group = "no.nav.helse"
-
 plugins {
     alias(libs.plugins.sykepenger.deployable)
 }
 
 sykepengerDeployable {
     mainClass = "no.nav.helse.sporhund.AppKt"
-    imageName = "helse-sporhund"
 }
 
 dependencies {

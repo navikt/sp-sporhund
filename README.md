@@ -2,6 +2,8 @@
 
 Samler dialogmeldinger mellom saksbehandlere av sykepenger og behandlere (for eksempel fastleger) på ett sted. Sporhund er backend for dialogmeldinger i Speil.
 
+Imaget heter `sp-sporhund` som repoet, men Nais-applikasjonen heter av historiske grunner `sporhund` og ikke `sp-sporhund`. Naisjobben bruker samme image og heter av historiske grunner `sporhund-purring` og ikke `sp-sporhund-purring`.
+
 ## Hva appen gjør
 
 - Lar saksbehandlere i Speil sende dialogmeldinger til behandlere, lese svarene og hente vedlegg.

@@ -10,7 +10,7 @@ logback = "1.6.8"
 logstash = "9.0"
 auth0 = "4.6.2"
 cloudSqlSocketFactory = "1.31.2"
-sykepengerGradlePlugins = "20261209.1504"
+sykepengerGradlePlugins = "20261213.1315"
 
 [libraries]
 tbd-naisful-app = { module = "com.github.navikt.tbd-libs:naisful-app", version.ref = "tbd-libs" }
@@ -70,4 +70,4 @@ smiley4-ktor-openapi-tools = [
 ]
 
 [plugins]
-sykepenger-deployable = { id = "no.nav.sykepenger.deployable", version.ref = "sykepengerGradlePlugins" }
+sykepenger-deployable = { id = "no.nav.sykepenger.gradle-plugins.deployable", version.ref = "sykepengerGradlePlugins" }
