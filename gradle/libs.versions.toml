@@ -1,5 +1,5 @@
 [versions]
-tbd-libs = "20261210.0930"
+tbd-libs = "20261213.0952"
 smiley4KtorOpenapiTools = "5.7.0"
 smiley4SchemaKenerator = "2.7.2"
 ktor = "3.6.2"
