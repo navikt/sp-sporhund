@@ -21,7 +21,7 @@ Sporhund bruker en felles personpseudoid-løsning for å identifisere en person.
 - **Mottar** HTTP-kall fra Speil (Azure AD) og fra `padm2` (iSYFO).
 - **Mottar** dialogmeldinger fra behandlere på topicen `teamsykefravr.dialogmelding` og status på sendte meldinger på `teamsykefravr.behandler-dialogmelding-status`.
 - **Henter** tilgangsvurderinger fra Tilgangsmaskinen og vedlegg fra `padm2`.
-- **Lager** PDF-ene med [sprinter](https://github.com/navikt/helse-sprinter).
+- **Lager** PDF-ene med [sprinter](https://github.com/navikt/sp-sprinter).
 - **Journalfører** i Joark (`dokarkiv`).
 - **Sender** dialogmeldinger til behandlere på topicen `teamsykefravr.isdialogmelding-behandler-dialogmelding-bestilling`.
 
