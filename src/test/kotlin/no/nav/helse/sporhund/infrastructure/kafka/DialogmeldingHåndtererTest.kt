@@ -56,6 +56,19 @@ class DialogmeldingHåndtererTest {
     }
 
     @Test
+    fun `svar uten HPR-nummer som ikke hører til en dialog, ignoreres uten feil`() {
+        håndterer.håndter(
+            lagRecord(
+                dialogmeldingFraBehandlerTopic,
+                objectMapper.writeValueAsString(lagDialogmeldingFraBehandlerKafkaDto(legehpr = null)),
+            ),
+        )
+
+        assertTrue(transactionProvider.dialogRepository.finnÅpneDialoger().isEmpty())
+        assertTrue(transactionProvider.kommandoKø.kommandoer().isEmpty())
+    }
+
+    @Test
     fun `OK status setter kvitteringMottatt på FraNav-melding`() {
         val fraNavMelding = lagFraNavMelding()
         val dialog = lagDialog(melding = fraNavMelding)

@@ -30,8 +30,7 @@ fun DialogmeldingHåndterer.håndterSvarFraBehandler(
             "conversationRef er uuid, forsøker å knytte meldingen til dialog",
             "melding" to objectMapper.writeValueAsString(kafkamelding.medMaskertForesporselSvar()),
         )
-        val svarFraBehandler = kafkamelding.svarFraBehandlerMedConversationRef()
-        svarFraBehandler.håndterSvarMedConversationRef(transactionProvider)
+        kafkamelding.håndterSvarMedConversationRef(transactionProvider)
     } else {
         loggDebug(
             "conversationRef er null, ignorerer meldingen.",
@@ -65,23 +64,26 @@ fun DialogmeldingHåndterer.håndterStatusOppdatering(
     }
 }
 
-private fun SvarFraBehandler.MedConversationRef.håndterSvarMedConversationRef(
+private fun DialogmeldingFraBehandlerKafkaDto.håndterSvarMedConversationRef(
     transactionProvider: TransactionProvider,
 ) {
+    val conversationRef = ConversationRef(UUID.fromString(checkNotNull(this.conversationRef)))
     transactionProvider.transaction {
         val dialog = dialogRepository.finnDialog(conversationRef) ?: return@transaction
+        // Svar som hører til en av dialogene våre, har alltid HPR-nummer. Derfor bygges svaret først her.
+        val svar = svarFraBehandlerMedConversationRef()
         val fraBehandler =
             Dialogmelding.FraBehandler.ny(
-                meldingId = meldingId,
-                tidspunkt = tidspunktMottattNav,
-                melding = tekst,
-                behandler = behandler,
-                antallVedlegg = antallVedlegg,
+                meldingId = svar.meldingId,
+                tidspunkt = svar.tidspunktMottattNav,
+                melding = svar.tekst,
+                behandler = svar.behandler,
+                antallVedlegg = svar.antallVedlegg,
             )
-        if (dialog.meldingFinnes(fraBehandler.id)) return@transaction loggInfo("Melding med id=$meldingId finnes allerede i dialogen, forsøker ikke å legge den til på nytt")
+        if (dialog.meldingFinnes(fraBehandler.id)) return@transaction loggInfo("Melding med id=${svar.meldingId} finnes allerede i dialogen, forsøker ikke å legge den til på nytt")
         dialog.nyMelding(fraBehandler)
         dialogRepository.lagre(dialog)
-        kommandoKø.leggTil(KnyttJournalpostTilDialog.ny(journalpostId, dialog))
+        kommandoKø.leggTil(KnyttJournalpostTilDialog.ny(svar.journalpostId, dialog))
         loggInfo("Knytter meldingen til dialog")
     }
 }
