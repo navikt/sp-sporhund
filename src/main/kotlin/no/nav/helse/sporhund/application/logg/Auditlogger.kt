@@ -4,11 +4,10 @@ import io.micrometer.core.instrument.Counter
 import io.micrometer.core.instrument.Metrics
 import no.nav.helse.sporhund.domain.Identitetsnummer
 import no.nav.helse.sporhund.domain.Saksbehandler
-import org.slf4j.LoggerFactory
-import org.slf4j.event.Level
+import no.nav.sykepenger.libs.logging.Oppslagslogger
 
 internal object Auditlogger {
-    private val auditLog = LoggerFactory.getLogger("auditLogger")
+    private val oppslagslogger = Oppslagslogger(deviceProduct = "Sporhund", name = "personoppslag")
 
     private val teller: Counter =
         Counter
@@ -21,31 +20,39 @@ internal object Auditlogger {
         identitetsnummer: Identitetsnummer,
         meldingOmHvaSomSkjedd: String,
     ) {
-        logg(Level.INFO, saksbehandler, identitetsnummer.value, meldingOmHvaSomSkjedd, "")
+        logg(saksbehandler, identitetsnummer.value, meldingOmHvaSomSkjedd)
     }
 
     fun auditloggeManglendeTilgang(
         saksbehandler: Saksbehandler,
         identitetsnummer: Identitetsnummer,
     ) {
-        logg(Level.WARN, saksbehandler, identitetsnummer.value, "Saksbehandler har ikke tilgang til personen", " flexString1=Deny")
+        logg(
+            saksbehandler,
+            identitetsnummer.value,
+            "Saksbehandler har ikke tilgang til personen",
+            "flexString1" to "Deny",
+            severity = Oppslagslogger.Severity.WARN,
+        )
     }
 
     private fun logg(
-        level: Level,
         saksbehandler: Saksbehandler,
         duid: String,
         meldingOmHvaSomSkjedd: String,
-        suffix: String,
+        vararg ekstra: Pair<String, String>,
+        severity: Oppslagslogger.Severity = Oppslagslogger.Severity.INFO,
     ) {
         teller.increment()
-        val message =
-            "end=${System.currentTimeMillis()}" +
-                " suid=${saksbehandler.ident.value}" +
-                " duid=$duid" +
-                " msg=$meldingOmHvaSomSkjedd" +
-                suffix
-        auditLog.atLevel(level).log(message)
-        teamLogs.debug("audit-logget: $level - $message")
+        val linje =
+            oppslagslogger.logg(
+                eventClassId = "audit:access",
+                suid = saksbehandler.ident.value,
+                duid = duid,
+                "msg" to meldingOmHvaSomSkjedd,
+                *ekstra,
+                severity = severity,
+            )
+        teamLogs.debug("audit-logget: $linje")
     }
 }

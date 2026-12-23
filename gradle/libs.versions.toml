@@ -50,7 +50,7 @@ cloud-sql-postgres-socket-factory = { module = "com.google.cloud.sql:postgres-so
 
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 logstash-logback-encoder = { module = "net.logstash.logback:logstash-logback-encoder", version.ref = "logstash" }
-logback-syslog4j = "com.papertrailapp:logback-syslog4j:1.0.0"
+sp-libs-logging = "no.nav.sykepenger.libs:sp-libs-logging:20261223.1418"
 
 jackson-kotlin = { module = "tools.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
 
